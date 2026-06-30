@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Wisuda · Pasrah Tani Abdiyana Zai</title>
+
+    <!-- Google Fonts: Playfair Display + DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="icon/favicon.png" type="image/png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== MUSIC ===== -->
+    <audio id="bgMusic" loop>
+        <source src="music/graduation.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ===== MUSIC BUTTON ===== -->
+    <button id="musicBtn" aria-label="toggle music">
+        <i class="fas fa-music"></i>
+    </button>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <button class="back-top" id="backTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ============================================================ -->
+    <!-- OPENING SCREEN                                               -->
+    <!-- ============================================================ -->
+    <section id="opening">
+        <div class="opening-content">
+            <span class="opening-icon">🎓</span>
+            <p class="opening-sub">Graduation Invitation</p>
+            <h1 class="opening-name">Pasrah Tani Abdiyana Zai</h1>
+            <p class="opening-degree">Sarjana Peternakan (S.Pt.)</p>
+            <p class="opening-univ">Universitas Udayana</p>
+            <button class="btn-primary opening-btn" id="bukaUndangan">Buka Undangan</button>
+        </div>
+    </section>
+
+ <!-- ============================================================ -->
+<!-- HERO                                                         -->
+<!-- ============================================================ -->
+<section id="hero" class="fade-section">
+    <div class="hero-overlay">
+        <div class="hero-content">
+            <!-- PHOTO WRAPPER BARU -->
+            <div class="photo-wrapper">
+                <div class="ring-border"></div>
+                <img 
+                    src="img/profile.jpeg" 
+                    alt="Pasrah Tani Abdiyana Zai" 
+                    class="hero-photo" 
+                    id="profilePhoto"
+                    onerror="handleProfileError()"
+                >
+                <div class="photo-fallback" id="photoFallback">
+                    <span>👨‍🎓</span>
+                </div>
+            </div>
+            
+            <p class="hero-label">Graduation Ceremony</p>
+            <h1 class="hero-name">Pasrah Tani Abdiyana Zai</h1>
+            <p class="hero-degree">Sarjana Peternakan (S.Pt.)</p>
+            <div class="ornament hero-ornament">
+                <span>✦</span>
+            </div>
+            <p class="hero-date">
+                <i class="far fa-calendar-alt"></i> 04 Juli 2026
+            </p>
+            <div class="hero-btns" style="margin-top: 2rem;">
+                <a href="#detail" class="btn-outline" style="border-color: var(--gold); color: var(--gold);">
+                    <i class="fas fa-chevron-down"></i> Detail Acara
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- ============================================================ -->
+    <!-- QUOTE SECTION                                               -->
+    <!-- ============================================================ -->
+    <section class="quote-section fade-section" style="padding: 4rem 0;">
+        <div class="container">
+            <span class="quote-mark">"</span>
+            <p class="quote-text">Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku.</p>
+            <p class="quote-author">— Filipi 4:13</p>
+        </div>
+    </section>
+
+
+    <!-- ============================================================ -->
+    <!-- COUNTDOWN                                                   -->
+    <!-- ============================================================ -->
+    <section id="countdown" class="fade-section corner-tl corner-br">
+        <div class="container">
+            <span class="section-eyebrow">Menghitung Mundur</span>
+            <h2 class="section-title">Wisuda Dimulai Dalam</h2>
+            <div class="section-divider"></div>
+            <div class="countdown-grid">
+                <div class="cd-item">
+                    <span id="days">00</span>
+                    <small>Hari</small>
+                </div>
+                <div class="cd-item">
+                    <span id="hours">00</span>
+                    <small>Jam</small>
+                </div>
+                <div class="cd-item">
+                    <span id="minutes">00</span>
+                    <small>Menit</small>
+                </div>
+                <div class="cd-item">
+                    <span id="seconds">00</span>
+                    <small>Detik</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- DETAIL ACARA                                               -->
+    <!-- ============================================================ -->
+    <section id="detail" class="fade-section corner-tl corner-br">
+        <div class="container">
+            <span class="section-eyebrow">Informasi Acara</span>
+            <h2 class="section-title">Detail Acara</h2>
+            <div class="section-divider"></div>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>04 Juli 2026</span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-map-pin"></i>
+                    <span>Gedung Giri Nata Mandala Puspem Badung, Sempidi, Kecamatan Mengwi, Kabupaten Badung, Bali 80351</span>
+                </div>
+                <div class="detail-item">
+                    <i class="far fa-clock"></i>
+                    <span>09.00 - 11.00 WITA</span>
+                </div>
+            <div style="text-align: center;">
+                <a href="https://maps.app.goo.gl/c5ZeBjsZA93chRoRA" target="_blank" class="btn-outline">
+                    <i class="fas fa-location-arrow"></i> Lihat Lokasi
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- DRESSCODE                                                   -->
+    <!-- ============================================================ -->
+    <section id="dresscode" class="fade-section corner-tl corner-br">
+        <div class="container">
+            <span class="section-eyebrow">Kode Berpakaian</span>
+            <h2 class="section-title">Dresscode</h2>
+            <div class="section-divider"></div>
+            <div class="dresscode-grid">
+                <div class="dresscode-item">
+                    <div class="dresscode-color" style="background: #ffffff; border: 2px solid #ddd;"></div>
+                    <h4>Putih</h4>
+                    <p>Dress / Kemeja / Kebaya</p>
+                </div>
+                <div class="dresscode-item">
+                    <div class="dresscode-color" style="background: #6d3b1f;"></div>
+                    <h4>Maroon</h4>
+                    <p>Dress / Kemeja / Kebaya</p>
+                </div>
+                <div class="dresscode-item dresscode-free">
+                    <div class="dresscode-color" style="background: linear-gradient(135deg, #ffffff 50%, #6d3b1f 50%);"></div>
+                    <h4>Kombinasi</h4>
+                    <p>Putih &amp; Maroon</p>
+                </div>
+            </div>
+            <p class="dresscode-note">
+                <i class="fas fa-tshirt"></i>
+                Mengenakan dress, kemeja, atau kebaya dengan warna <strong>Putih</strong> atau <strong>Maroon</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- GALERI                                                      -->
+    <!-- ============================================================ -->
+    <section id="gallery" class="fade-section corner-tl corner-br">
+        <div class="container">
+            <span class="section-eyebrow">Kenangan</span>
+            <h2 class="section-title">My Gallery</h2>
+            <div class="section-divider"></div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="img/gallery1.jpeg" alt="Gallery 1" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/gallery2.jpeg" alt="Gallery 2" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/gallery3.jpeg" alt="Gallery 3" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/gallery4.jpeg" alt="Gallery 4" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/gallery5.jpeg" alt="Gallery 5" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- GIFT / HADIAH                                               -->
+    <!-- ============================================================ -->
+    <section id="gift" class="fade-section corner-tl corner-br">
+        <div class="container">
+            <span class="section-eyebrow">Hadiah</span>
+            <h2 class="section-title">Gift &amp; Transfer</h2>
+            <div class="section-divider"></div>
+            <div class="gift-grid">
+                <div class="gift-card">
+                    <h4>Transfer Bank</h4>
+                    <div class="bank-info">
+                        <i class="fas fa-university"></i> BNI 1414679234
+                    </div>
+                    <p class="bank-name">a.n Pasrah Tani Abdiyana Zai</p>
+                    <button class="btn-copy" data-rekening="1414679234">
+                        <i class="far fa-copy"></i> Salin Rekening
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- RSVP                                                        -->
+    <!-- ============================================================ -->
+    <section id="rsvp" class="fade-section corner-tl corner-br">
+        <div class="container">
+            <span class="section-eyebrow">Konfirmasi</span>
+            <h2 class="section-title">RSVP</h2>
+            <div class="section-divider"></div>
+            <p class="rsvp-text">Konfirmasi kehadiran Anda melalui Google Form</p>
+            <a href="https://forms.gle/example" target="_blank" class="btn-primary">
+                <i class="fas fa-check-circle"></i> Konfirmasi Kehadiran
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FOOTER                                                      -->
+    <!-- ============================================================ -->
+    <footer>
+        <div class="container">
+            <p>Terima kasih atas doa dan kehadirannya.</p>
+            <p class="footer-name">Pasrah Tani Abdiyana Zai S.Pt.</p>
+            <p class="footer-year">© 2026</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
