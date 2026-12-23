@@ -1,40 +1,51 @@
-/* --------------------------
-   ROOT VARIABLES - WARNA TERANG
---------------------------- */
+/* ================================================================
+   ROOT VARIABLES - DENGAN WARNA BARU
+   ================================================================ */
 :root {
-    --gold: #ffd700;
-    --gold-light: #ffe866;
-    --gold-glow: #ffed4a;
-    --purple-deep: #6a1fb1;
-    --purple-mid: #9b59e8;
-    --purple-light: #c9a8f5;
-    --pink-glow: #ff6bb5;
-    --pink-light: #ff9ecf;
-    --blue-glow: #4fc3f7;
-    --text: #2d1b4e;
-    --text-light: #6b5b8a;
-    --bg: #fcf9ff;
-    --bg-alt: #f5edff;
-    --shadow: rgba(155, 89, 232, 0.25);
-    --shadow-strong: rgba(155, 89, 232, 0.4);
+    /* Warna Dasar */
+    --bg: #0F0B1C;
+    --card: #1C1630;
+    --primary: #8B5CF6;
+    --accent: #A855F7;
+    --highlight: #E879F9;
+    --text: #FFFFFF;
+    --secondary: #D8B4FE;
+    
+    /* Warna Turunan */
+    --gold: #D8B4FE;
+    --gold-light: #E9D5FF;
+    --gold-glow: #F3E8FF;
+    --purple-deep: #8B5CF6;
+    --purple-mid: #A855F7;
+    --purple-light: #D8B4FE;
+    --pink-glow: #E879F9;
+    --pink-light: #F0ABFC;
+    --text-light: #D8B4FE;
+    --bg-alt: #1C1630;
+    --shadow: rgba(139, 92, 246, 0.25);
+    --shadow-strong: rgba(139, 92, 246, 0.4);
+    
+    /* Font */
     --font-heading: 'Playfair Display', serif;
     --font-body: 'DM Sans', sans-serif;
     --radius: 20px;
     --transition: all 0.3s ease;
 }
 
-/* --------------------------
+/* ================================================================
    BASE RESET
---------------------------- */
+   ================================================================ */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 html {
     scroll-behavior: smooth;
     font-size: 16px;
 }
+
 body {
     font-family: var(--font-body);
     color: var(--text);
@@ -43,20 +54,22 @@ body {
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
 }
+
 .container {
     width: 92%;
     max-width: 480px;
     margin: 0 auto;
     padding: 0 0.5rem;
 }
+
 img {
     max-width: 100%;
     display: block;
 }
 
-/* --------------------------
-   BUTTONS - TERANG & BOLD
---------------------------- */
+/* ================================================================
+   BUTTONS
+   ================================================================ */
 .btn-primary {
     display: inline-block;
     padding: 0.9rem 2.5rem;
@@ -67,14 +80,15 @@ img {
     cursor: pointer;
     border: none;
     font-family: var(--font-body);
-    background: linear-gradient(135deg, var(--purple-mid), var(--pink-glow));
+    background: linear-gradient(135deg, var(--primary), var(--highlight));
     color: #fff;
-    box-shadow: 0 6px 24px rgba(155, 89, 232, 0.35);
+    box-shadow: 0 6px 24px rgba(139, 92, 246, 0.35);
     transition: var(--transition);
     position: relative;
     overflow: hidden;
     letter-spacing: 0.5px;
 }
+
 .btn-primary::after {
     content: '';
     position: absolute;
@@ -85,14 +99,17 @@ img {
     background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
     animation: btnShine 3s infinite linear;
 }
+
 @keyframes btnShine {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
+
 .btn-primary:hover {
     transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 8px 32px rgba(155, 89, 232, 0.5);
+    box-shadow: 0 8px 32px rgba(139, 92, 246, 0.5);
 }
+
 .btn-primary:active {
     transform: scale(0.96);
 }
@@ -105,15 +122,16 @@ img {
     font-weight: 600;
     font-size: 0.95rem;
     cursor: pointer;
-    border: 2.5px solid var(--purple-mid);
-    color: var(--purple-mid);
-    background: rgba(255, 255, 255, 0.7);
+    border: 2.5px solid var(--accent);
+    color: var(--secondary);
+    background: rgba(28, 22, 48, 0.7);
     backdrop-filter: blur(4px);
     transition: var(--transition);
     font-family: var(--font-body);
 }
+
 .btn-outline:hover {
-    background: var(--purple-mid);
+    background: var(--primary);
     color: #fff;
     transform: translateY(-2px);
     box-shadow: 0 6px 20px var(--shadow);
@@ -129,82 +147,94 @@ img {
     cursor: pointer;
     border: none;
     font-family: var(--font-body);
-    background: linear-gradient(135deg, var(--gold), var(--gold-light));
-    color: var(--purple-deep);
+    background: linear-gradient(135deg, var(--accent), var(--highlight));
+    color: #fff;
     transition: var(--transition);
     margin-top: 1rem;
-    box-shadow: 0 4px 16px rgba(255, 215, 0, 0.3);
+    box-shadow: 0 4px 16px rgba(168, 85, 247, 0.3);
 }
+
 .btn-copy:hover {
     transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 6px 24px rgba(255, 215, 0, 0.4);
+    box-shadow: 0 6px 24px rgba(168, 85, 247, 0.4);
 }
+
 .btn-copy:active {
     transform: scale(0.95);
 }
 
-/* --------------------------
-   OPENING SCREEN - TERANG
---------------------------- */
+/* ================================================================
+   OPENING SCREEN
+   ================================================================ */
 #opening {
     position: fixed;
     inset: 0;
-    background: linear-gradient(135deg, #2d0a5e, #6a1fb1, #2d0a5e);
-    color: #fff;
+    background: linear-gradient(135deg, var(--bg), var(--card), var(--bg));
+    color: var(--text);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 9999;
     transition: opacity 0.6s ease, visibility 0.6s ease;
 }
+
 #opening.hidden {
     opacity: 0;
     visibility: hidden;
 }
+
 .opening-content {
     text-align: center;
     padding: 2rem 1.5rem;
     animation: floatUp 1.2s ease-out;
 }
+
 @keyframes floatUp {
     0% { opacity: 0; transform: translateY(60px); }
     100% { opacity: 1; transform: translateY(0); }
 }
+
 .opening-icon {
     font-size: 5rem;
     display: block;
     animation: pulseGlow 2s infinite;
 }
+
 @keyframes pulseGlow {
-    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px var(--gold)); }
-    50% { transform: scale(1.15); filter: drop-shadow(0 0 50px var(--gold)); }
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px var(--accent)); }
+    50% { transform: scale(1.15); filter: drop-shadow(0 0 50px var(--highlight)); }
 }
+
 .opening-name {
     font-family: var(--font-heading);
     font-size: 2.4rem;
     font-weight: 700;
-    background: linear-gradient(135deg, var(--gold), #fff, var(--gold-light));
+    background: linear-gradient(135deg, var(--secondary), var(--highlight), var(--accent));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin: 0.5rem 0;
 }
+
 .opening-sub {
     font-size: 1rem;
     letter-spacing: 3px;
     text-transform: uppercase;
     opacity: 0.9;
+    color: var(--secondary);
 }
+
 .opening-degree,
 .opening-univ {
     font-size: 1rem;
     opacity: 0.85;
     margin: 0.2rem 0;
+    color: var(--text);
 }
 
-/* --------------------------
-   HERO - TERANG & MOBILE FOCUS
---------------------------- */
+/* ================================================================
+   HERO
+   ================================================================ */
 #hero {
     min-height: 100vh;
     display: flex;
@@ -212,7 +242,7 @@ img {
     justify-content: center;
     text-align: center;
     padding: 2rem 0.5rem;
-    background: linear-gradient(160deg, #fff5f5 0%, #f5edff 40%, #fce4ec 100%);
+    background: linear-gradient(160deg, var(--bg) 0%, var(--card) 40%, var(--bg) 100%);
     position: relative;
     overflow: hidden;
 }
@@ -221,7 +251,7 @@ img {
     content: '✦ ✧ ★ ✦ ✧ ★ ✦ ✧ ★ ✦ ✧ ★';
     position: absolute;
     font-size: 2rem;
-    color: rgba(155, 89, 232, 0.08);
+    color: rgba(168, 85, 247, 0.05);
     width: 200%;
     height: 200%;
     top: -50%;
@@ -231,6 +261,7 @@ img {
     word-break: break-all;
     pointer-events: none;
 }
+
 @keyframes spinParticles {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
@@ -251,10 +282,10 @@ img {
     border-radius: 50%;
     background: conic-gradient(
         from 0deg,
-        var(--gold),
-        var(--pink-glow),
-        var(--purple-mid),
-        var(--gold)
+        var(--accent),
+        var(--highlight),
+        var(--primary),
+        var(--secondary)
     );
     animation: spinRing 4s linear infinite;
     z-index: 0;
@@ -272,26 +303,26 @@ img {
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 4px solid white;
-    box-shadow: 0 8px 30px rgba(106, 31, 177, 0.3);
+    border: 4px solid var(--card);
+    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.3);
     z-index: 1;
-    background: #f0ebf8;
+    background: var(--card);
     display: block;
 }
 
-/* ===== FALLBACK JIKA GAMBAR GAGAL ===== */
+/* ===== FALLBACK ===== */
 .photo-fallback {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: linear-gradient(135deg, #f0ebf8, #e8dff5);
+    background: var(--card);
     display: none;
     align-items: center;
     justify-content: center;
     font-size: 60px;
     z-index: 2;
-    border: 4px solid white;
-    box-shadow: 0 8px 30px rgba(106, 31, 177, 0.3);
+    border: 4px solid var(--card);
+    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.3);
 }
 
 .photo-fallback.show {
@@ -308,83 +339,95 @@ img {
     animation: floatPhoto 4s ease-in-out infinite;
 }
 
+/* ===== HERO TEXT ===== */
 .hero-name {
     font-family: var(--font-heading);
     font-size: 2.2rem;
     font-weight: 700;
-    background: linear-gradient(135deg, var(--purple-deep), var(--pink-glow), var(--gold));
+    background: linear-gradient(135deg, var(--secondary), var(--highlight), var(--accent));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin: 0.3rem 0;
 }
+
 .hero-label {
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 3px;
-    color: var(--purple-mid);
+    color: var(--secondary);
     font-weight: 600;
 }
+
 .hero-degree {
     font-size: 1.1rem;
-    color: var(--purple-mid);
+    color: var(--secondary);
     font-weight: 500;
 }
+
 .hero-date {
     font-size: 1.1rem;
     font-weight: 600;
-    color: var(--purple-deep);
+    color: var(--highlight);
 }
+
 .hero-ornament {
     font-size: 1.8rem;
     display: inline-block;
     animation: spinGold 6s linear infinite;
 }
+
 @keyframes spinGold {
     0% { transform: rotate(0deg) scale(1); }
     50% { transform: rotate(180deg) scale(1.3); }
     100% { transform: rotate(360deg) scale(1); }
 }
 
-/* --------------------------
-   QUOTE SECTION - TERANG
---------------------------- */
+/* ================================================================
+   QUOTE SECTION
+   ================================================================ */
 .quote-section {
     padding: 3rem 0;
-    background: linear-gradient(135deg, #f8f0ff, #fff8f0);
+    background: linear-gradient(135deg, var(--bg), var(--card));
     text-align: center;
+    border-top: 1px solid rgba(139, 92, 246, 0.15);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.15);
 }
+
 .quote-mark {
     font-family: var(--font-heading);
     font-size: 4rem;
-    color: var(--purple-light);
+    color: var(--secondary);
     line-height: 1;
-    opacity: 0.5;
+    opacity: 0.3;
 }
+
 .quote-text {
     font-family: var(--font-heading);
     font-size: 1.5rem;
     font-style: italic;
-    background: linear-gradient(135deg, var(--purple-deep), var(--purple-mid));
+    background: linear-gradient(135deg, var(--secondary), var(--highlight));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     max-width: 700px;
     margin: -1rem auto 0.8rem;
 }
+
 .quote-author {
     font-size: 0.95rem;
-    color: var(--text-light);
+    color: var(--secondary);
 }
 
-/* --------------------------
-   SECTION COMMON - MOBILE OPTIMIZED
---------------------------- */
+/* ================================================================
+   SECTION COMMON
+   ================================================================ */
 .fade-section {
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.8s ease, transform 0.8s ease;
 }
+
 .fade-section.active {
     opacity: 1;
     transform: translateY(0);
@@ -395,40 +438,46 @@ img {
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 3px;
-    color: var(--purple-mid);
+    color: var(--secondary);
     font-weight: 600;
 }
+
 .section-title {
     font-family: var(--font-heading);
     font-size: 1.8rem;
     text-align: center;
-    background: linear-gradient(135deg, var(--purple-deep), var(--pink-glow), var(--gold));
+    background: linear-gradient(135deg, var(--secondary), var(--highlight), var(--accent));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin: 0.3rem 0 0.8rem;
 }
+
 .section-divider {
     width: 80px;
     height: 3px;
-    background: linear-gradient(90deg, var(--gold), var(--pink-glow), var(--purple-mid));
+    background: linear-gradient(90deg, var(--accent), var(--highlight), var(--secondary));
     margin: 0 auto 2rem;
     border-radius: 4px;
     animation: shimmerDivider 3s infinite;
     background-size: 200% 100%;
 }
+
 @keyframes shimmerDivider {
     0%, 100% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
 }
 
-/* --------------------------
-   COUNTDOWN - TERANG
---------------------------- */
+/* ================================================================
+   COUNTDOWN
+   ================================================================ */
 #countdown {
-    background: linear-gradient(160deg, #f5edff, #fff5f5);
+    background: linear-gradient(160deg, var(--card), var(--bg));
     padding: 3.5rem 0;
+    border-top: 1px solid rgba(139, 92, 246, 0.15);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.15);
 }
+
 .countdown-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -436,53 +485,61 @@ img {
     max-width: 400px;
     margin: 0 auto;
 }
+
 .cd-item {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(8px);
+    background: var(--card);
     padding: 1.2rem 0.3rem;
     border-radius: var(--radius);
     text-align: center;
     box-shadow: 0 6px 24px var(--shadow);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(139, 92, 246, 0.15);
     transition: var(--transition);
 }
+
 .cd-item:hover {
     transform: scale(1.05);
     box-shadow: 0 8px 32px var(--shadow-strong);
+    border-color: var(--accent);
 }
+
 .cd-item span {
     font-family: var(--font-heading);
     font-size: 2.2rem;
     font-weight: 700;
-    background: linear-gradient(135deg, var(--purple-deep), var(--pink-glow));
+    background: linear-gradient(135deg, var(--secondary), var(--highlight));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     display: block;
 }
+
 .cd-item small {
     font-size: 0.75rem;
-    color: var(--text-light);
+    color: var(--secondary);
     text-transform: uppercase;
     font-weight: 500;
 }
 
-/* --------------------------
-   DETAIL - TERANG
---------------------------- */
+/* ================================================================
+   DETAIL
+   ================================================================ */
 #detail {
-    background: linear-gradient(160deg, #fff8f0, #f5edff);
+    background: linear-gradient(160deg, var(--bg), var(--card));
+    padding: 3.5rem 0;
+    border-top: 1px solid rgba(139, 92, 246, 0.15);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.15);
 }
+
 .detail-grid {
     display: grid;
     gap: 0.8rem;
     max-width: 500px;
     margin: 0 auto 1.5rem;
 }
+
 .detail-item {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: var(--card);
+    border: 1px solid rgba(139, 92, 246, 0.15);
     border-radius: var(--radius);
     padding: 1rem 1.2rem;
     display: flex;
@@ -490,29 +547,38 @@ img {
     gap: 0.8rem;
     transition: var(--transition);
 }
+
 .detail-item:hover {
     transform: translateX(6px);
+    border-color: var(--accent);
     box-shadow: 0 4px 20px var(--shadow);
 }
+
 .detail-item i {
     font-size: 1.5rem;
-    background: linear-gradient(135deg, var(--purple-mid), var(--pink-glow));
+    background: linear-gradient(135deg, var(--secondary), var(--highlight));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     min-width: 2.2rem;
     text-align: center;
 }
+
 .detail-item span {
     font-size: 0.95rem;
+    color: var(--text);
 }
 
-/* --------------------------
-   DRESSCODE - TERANG
---------------------------- */
+/* ================================================================
+   DRESSCODE
+   ================================================================ */
 #dresscode {
-    background: linear-gradient(160deg, #f5edff, #f8f0ff);
+    background: linear-gradient(160deg, var(--card), var(--bg));
+    padding: 3.5rem 0;
+    border-top: 1px solid rgba(139, 92, 246, 0.15);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.15);
 }
+
 .dresscode-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -520,52 +586,68 @@ img {
     max-width: 420px;
     margin: 0 auto 1.5rem;
 }
+
 .dresscode-item {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: var(--card);
+    border: 1px solid rgba(139, 92, 246, 0.15);
     border-radius: var(--radius);
     padding: 1.2rem 0.8rem;
     text-align: center;
     transition: var(--transition);
 }
+
 .dresscode-item:hover {
     transform: translateY(-6px) scale(1.02);
+    border-color: var(--accent);
     box-shadow: 0 8px 28px var(--shadow);
 }
+
 .dresscode-color {
     width: 60px;
     height: 60px;
     border-radius: 50%;
     margin: 0 auto 0.8rem;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     animation: pulseColor 3s infinite;
 }
+
 @keyframes pulseColor {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.06); }
 }
+
 .dresscode-item h4 {
-    color: var(--purple-deep);
+    color: var(--secondary);
     margin-bottom: 0.2rem;
     font-size: 0.95rem;
 }
+
 .dresscode-item p {
     font-size: 0.8rem;
-    color: var(--text-light);
+    color: var(--secondary);
+    opacity: 0.7;
 }
+
 .dresscode-note {
     text-align: center;
     font-size: 0.9rem;
-    color: var(--text-light);
+    color: var(--secondary);
 }
 
-/* --------------------------
-   GALLERY - TERANG
---------------------------- */
-#gallery {
-    background: linear-gradient(160deg, #fff8f0, #f5edff);
+.dresscode-note strong {
+    color: var(--highlight);
 }
+
+/* ================================================================
+   GALLERY
+   ================================================================ */
+#gallery {
+    background: linear-gradient(160deg, var(--bg), var(--card));
+    padding: 3.5rem 0;
+    border-top: 1px solid rgba(139, 92, 246, 0.15);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+}
+
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -573,115 +655,183 @@ img {
     max-width: 450px;
     margin: 0 auto;
 }
+
 .gallery-item {
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: 0 6px 24px var(--shadow);
     transition: var(--transition);
-    border: 2px solid transparent;
-    background: linear-gradient(135deg, var(--gold), var(--pink-glow)) border-box;
+    border: 2px solid rgba(139, 92, 246, 0.15);
+    background: var(--card);
+    position: relative;
+    cursor: pointer;
 }
+
 .gallery-item:hover {
     transform: scale(1.03);
+    border-color: var(--accent);
     box-shadow: 0 10px 36px var(--shadow-strong);
 }
+
 .gallery-item img {
     width: 100%;
     height: 160px;
     object-fit: cover;
     transition: 0.5s ease;
 }
+
 .gallery-item:hover img {
     transform: scale(1.08);
 }
 
-/* --------------------------
-   GIFT - TERANG
---------------------------- */
-#gift {
-    background: linear-gradient(160deg, #f8f0ff, #fff8f0);
+.gallery-item::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 2rem;
+    background: rgba(15, 11, 28, 0.7);
+    padding: 1rem;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    pointer-events: none;
 }
+
+.gallery-item:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* ================================================================
+   GIFT
+   ================================================================ */
+#gift {
+    background: linear-gradient(160deg, var(--card), var(--bg));
+    padding: 3.5rem 0;
+    border-top: 1px solid rgba(139, 92, 246, 0.15);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+}
+
 .gift-grid {
     max-width: 400px;
     margin: 0 auto;
 }
+
 .gift-card {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: var(--card);
+    border: 1px solid rgba(139, 92, 246, 0.15);
     border-radius: var(--radius);
     padding: 2rem 1.5rem;
     text-align: center;
     box-shadow: 0 6px 24px var(--shadow);
     transition: var(--transition);
 }
+
 .gift-card:hover {
     transform: translateY(-4px);
+    border-color: var(--accent);
     box-shadow: 0 10px 36px var(--shadow-strong);
 }
+
 .gift-card h4 {
     font-family: var(--font-heading);
     font-size: 1.3rem;
     margin-bottom: 0.8rem;
-    color: var(--purple-deep);
+    color: var(--secondary);
 }
+
 .bank-info {
     font-size: 1.2rem;
     font-weight: 700;
-    background: linear-gradient(135deg, var(--purple-deep), var(--pink-glow));
+    background: linear-gradient(135deg, var(--secondary), var(--highlight));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin: 0.8rem 0;
 }
+
 .bank-name {
-    color: var(--text-light);
+    color: var(--secondary);
     font-size: 0.9rem;
+    opacity: 0.7;
 }
 
-/* --------------------------
-   RSVP - TERANG
---------------------------- */
+/* ================================================================
+   RSVP
+   ================================================================ */
 #rsvp {
-    background: linear-gradient(160deg, #f5edff, #fce4ec);
+    background: linear-gradient(160deg, var(--bg), var(--card));
+    padding: 3.5rem 0;
     text-align: center;
+    border-top: 1px solid rgba(139, 92, 246, 0.15);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.15);
 }
+
 .rsvp-text {
     max-width: 400px;
     margin: 0 auto 1.5rem;
     font-size: 1rem;
+    color: var(--text);
 }
 
-/* --------------------------
+.rsvp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary), var(--highlight));
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+    transition: var(--transition);
+}
+
+.rsvp-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.4);
+}
+
+.rsvp-link i {
+    font-size: 1.2rem;
+}
+
+/* ================================================================
    FOOTER
---------------------------- */
+   ================================================================ */
 footer {
     padding: 1.5rem 0;
     text-align: center;
-    background: linear-gradient(135deg, #2d0a5e, #6a1fb1);
-    color: rgba(255, 255, 255, 0.7);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: var(--bg);
+    color: var(--secondary);
+    border-top: 1px solid rgba(139, 92, 246, 0.15);
 }
+
 footer p {
     font-size: 0.9rem;
+    color: var(--secondary);
+    opacity: 0.7;
 }
+
 .footer-name {
     font-family: var(--font-heading);
     font-size: 1.1rem;
-    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    background: linear-gradient(135deg, var(--secondary), var(--highlight));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin: 0.3rem 0;
 }
+
 .footer-year {
     font-size: 0.8rem;
     opacity: 0.5;
+    color: var(--secondary);
 }
 
-/* --------------------------
+/* ================================================================
    FIXED BUTTONS
---------------------------- */
+   ================================================================ */
 #musicBtn,
 .back-top {
     position: fixed;
@@ -689,7 +839,7 @@ footer p {
     height: 48px;
     border-radius: 50%;
     border: none;
-    background: linear-gradient(135deg, var(--purple-mid), var(--pink-glow));
+    background: linear-gradient(135deg, var(--primary), var(--highlight));
     color: #fff;
     font-size: 1.1rem;
     cursor: pointer;
@@ -698,41 +848,1237 @@ footer p {
     transition: var(--transition);
     -webkit-tap-highlight-color: transparent;
 }
+
 #musicBtn {
     bottom: 1.5rem;
     left: 1.5rem;
 }
+
 .back-top {
     bottom: 1.5rem;
     right: 1.5rem;
     opacity: 0;
     visibility: hidden;
 }
+
 .back-top.show {
     opacity: 1;
     visibility: visible;
 }
+
 #musicBtn:hover,
 .back-top:hover {
     transform: scale(1.1);
     box-shadow: 0 6px 28px var(--shadow-strong);
 }
+
 #musicBtn:active,
 .back-top:active {
     transform: scale(0.9);
 }
 
-/* --------------------------
-   DARK MODE - TETAP TERANG
---------------------------- */
-@media (prefers-color-scheme: dark) {
+/* ================================================================
+   SCROLLBAR
+   ================================================================ */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary), var(--highlight));
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* ================================================================
+   ENTRANCE ANIMATIONS
+   ================================================================ */
+@keyframes fadeInScale {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInLeft {
+    0% { opacity: 0; transform: translateX(-40px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    0% { opacity: 0; transform: translateX(40px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.3); }
+    50% { opacity: 1; transform: scale(1.05); }
+    70% { transform: scale(0.92); }
+    100% { transform: scale(1); }
+}
+
+.hero-photo {
+    animation: floatPhoto 4s ease-in-out infinite, fadeInScale 1s ease-out;
+}
+
+.hero-name {
+    animation: slideInLeft 1s ease-out;
+}
+
+.hero-degree {
+    animation: slideInRight 1s ease-out;
+}
+
+.hero-ornament {
+    animation: spinGold 6s linear infinite, bounceIn 1.2s ease-out;
+}
+
+.hero-date {
+    animation: fadeInScale 1.4s ease-out;
+}
+
+.hero-btns {
+    animation: fadeInScale 1.6s ease-out;
+}
+
+.dresscode-item:nth-child(1) {
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.dresscode-item:nth-child(2) {
+    animation: fadeInScale 0.8s ease-out;
+    animation-delay: 0.2s;
+}
+
+.dresscode-item:nth-child(3) {
+    animation: slideInRight 0.8s ease-out;
+    animation-delay: 0.4s;
+}
+
+.gallery-item:nth-child(1) {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.gallery-item:nth-child(2) {
+    animation: fadeInScale 0.6s ease-out;
+    animation-delay: 0.15s;
+}
+
+.gallery-item:nth-child(3) {
+    animation: fadeInScale 0.6s ease-out;
+    animation-delay: 0.3s;
+}
+
+.gallery-item:nth-child(4) {
+    animation: slideInRight 0.6s ease-out;
+    animation-delay: 0.45s;
+}
+
+.detail-item:nth-child(1) {
+    animation: slideInLeft 0.7s ease-out;
+}
+
+.detail-item:nth-child(2) {
+    animation: fadeInScale 0.7s ease-out;
+    animation-delay: 0.2s;
+}
+
+.detail-item:nth-child(3) {
+    animation: slideInRight 0.7s ease-out;
+    animation-delay: 0.4s;
+}
+
+/* ================================================================
+   RESPONSIVE FIXES
+   ================================================================ */
+@media (max-width: 480px) {
+    .opening-name {
+        font-size: 1.8rem;
+    }
+    
+    .hero-name {
+        font-size: 1.8rem;
+    }
+    
+    .hero-photo {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .photo-wrapper {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .quote-text {
+        font-size: 1.2rem;
+        padding: 0 1rem;
+    }
+    
+    .countdown-grid {
+        gap: 0.5rem;
+    }
+    
+    .cd-item span {
+        font-size: 1.8rem;
+    }
+    
+    .cd-item {
+        padding: 0.8rem 0.2rem;
+    }
+    
+    .dresscode-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+    }
+    
+    .dresscode-item {
+        padding: 0.8rem 0.3rem;
+    }
+    
+    .dresscode-color {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+    
+    .gallery-item img {
+        height: 120px;
+    }
+    
+    .detail-item {
+        padding: 0.8rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .detail-item i {
+        font-size: 1.2rem;
+        min-width: 1.8rem;
+    }
+    
+    .btn-primary {
+        padding: 0.7rem 1.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .btn-outline {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.85rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .gift-card {
+        padding: 1.5rem 1rem;
+    }
+    
+    .bank-info {
+        font-size: 1rem;
+    }
+    
+    #musicBtn,
+    .back-top {
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+    
+    #musicBtn {
+        bottom: 1rem;
+        left: 1rem;
+    }
+    
+    .back-top {
+        bottom: 1rem;
+        right: 1rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero-name {
+        font-size: 1.5rem;
+    }
+    
+    .hero-photo {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .photo-wrapper {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+        max-width: 250px;
+    }
+    
+    .cd-item {
+        padding: 0.6rem 0.2rem;
+    }
+    
+    .cd-item span {
+        font-size: 1.5rem;
+    }
+    
+    .dresscode-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.3rem;
+    }
+    
+    .dresscode-item h4 {
+        font-size: 0.8rem;
+    }
+    
+    .dresscode-item p {
+        font-size: 0.7rem;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.3rem;
+    }
+    
+    .gallery-item img {
+        height: 100px;
+    }
+    
+    .quote-text {
+        font-size: 1rem;
+    }
+    
+    .opening-name {
+        font-size: 1.5rem;
+    }
+}
+
+/* ================================================================
+   REDUCED MOTION - AKSESIBILITAS
+   ================================================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .hero-photo {
+        animation: none !important;
+    }
+    
+    .ring-border {
+        animation: none !important;
+    }
+    
+    .hero-ornament {
+        animation: none !important;
+    }
+    
+    .section-divider {
+        animation: none !important;
+    }
+    
+    .btn-primary::after {
+        animation: none !important;
+    }
+    
+    #opening .opening-icon {
+        animation: none !important;
+    }
+    
+    .dresscode-color {
+        animation: none !important;
+    }
+    
+    .fade-section {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    
+    .fade-section.active {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    
+    [class*="animation"],
+    [class*="animate"] {
+        animation: none !important;
+    }
+}
+
+/* ================================================================
+   PRINT STYLES
+   ================================================================ */
+@media print {
+    #opening {
+        display: none !important;
+    }
+    
+    #musicBtn {
+        display: none !important;
+    }
+    
+    .back-top {
+        display: none !important;
+    }
+    
+    #hero {
+        min-height: auto !important;
+        padding: 2rem 0 !important;
+        background: #fff !important;
+    }
+    
+    .hero-name {
+        -webkit-text-fill-color: #1C1630 !important;
+        background: none !important;
+        color: #1C1630 !important;
+    }
+    
+    .hero-label,
+    .hero-degree,
+    .hero-date {
+        color: #1C1630 !important;
+    }
+    
+    .fade-section {
+        opacity: 1 !important;
+        transform: none !important;
+        padding: 1.5rem 0 !important;
+        page-break-inside: avoid;
+    }
+    
+    .section-title {
+        -webkit-text-fill-color: #1C1630 !important;
+        background: none !important;
+        color: #1C1630 !important;
+    }
+    
+    .gallery-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    
+    .gallery-item img {
+        height: 100px !important;
+    }
+    
+    .gallery-item::after {
+        display: none !important;
+    }
+    
+    footer {
+        background: #0F0B1C !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .btn-outline,
+    .btn-primary,
+    .btn-copy {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        border: 1px solid #1C1630 !important;
+        background: #fff !important;
+        color: #1C1630 !important;
+    }
+    
+    .cd-item {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        border: 1px solid #ddd !important;
+        background: #fff !important;
+    }
+    
+    .cd-item span {
+        color: #1C1630 !important;
+        -webkit-text-fill-color: #1C1630 !important;
+        background: none !important;
+    }
+    
+    .detail-item {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        border: 1px solid #ddd !important;
+        background: #fff !important;
+    }
+    
+    .detail-item span {
+        color: #1C1630 !important;
+    }
+    
+    .dresscode-item {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        border: 1px solid #ddd !important;
+        background: #fff !important;
+    }
+    
+    .dresscode-item h4 {
+        color: #1C1630 !important;
+    }
+    
+    .dresscode-item p {
+        color: #1C1630 !important;
+    }
+    
+    .gift-card {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        border: 1px solid #ddd !important;
+        background: #fff !important;
+    }
+    
+    .gift-card h4 {
+        color: #1C1630 !important;
+    }
+    
+    .bank-info {
+        color: #1C1630 !important;
+        -webkit-text-fill-color: #1C1630 !important;
+        background: none !important;
+    }
+    
+    .bank-name {
+        color: #1C1630 !important;
+    }
+    
+    .rsvp-text {
+        color: #1C1630 !important;
+    }
+    
+    .rsvp-link {
+        border: 1px solid #1C1630 !important;
+        background: #fff !important;
+        color: #1C1630 !important;
+    }
+    
+    .quote-text {
+        color: #1C1630 !important;
+        -webkit-text-fill-color: #1C1630 !important;
+        background: none !important;
+    }
+    
+    .quote-author {
+        color: #1C1630 !important;
+    }
+    
+    .quote-mark {
+        color: #1C1630 !important;
+    }
+    
+    .section-eyebrow {
+        color: #1C1630 !important;
+    }
+    
+    .footer-name {
+        color: #1C1630 !important;
+        -webkit-text-fill-color: #1C1630 !important;
+        background: none !important;
+    }
+    
+    footer p {
+        color: #1C1630 !important;
+    }
+    
+    .footer-year {
+        color: #1C1630 !important;
+    }
+}
+
+/* ================================================================
+   FOCUS VISIBLE - AKSESIBILITAS KEYBOARD
+   ================================================================ */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ================================================================
+   SELECTION COLOR
+   ================================================================ */
+::selection {
+    background: var(--primary);
+    color: #fff;
+}
+
+::-moz-selection {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* ================================================================
+   SKIP LINK - AKSESIBILITAS
+   ================================================================ */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--bg);
+    padding: 0.8rem 1.5rem;
+    border-radius: 0 0 8px 8px;
+    font-weight: 700;
+    z-index: 10000;
+    transition: top 0.3s ease;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ================================================================
+   LOADING SHIMMER UNTUK GAMBAR
+   ================================================================ */
+.gallery-item img {
+    background: linear-gradient(90deg, var(--card) 25%, var(--primary) 50%, var(--card) 75%);
+    background-size: 200% 100%;
+    animation: shimmerLoading 1.5s infinite;
+}
+
+@keyframes shimmerLoading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.gallery-item img[loaded] {
+    animation: none;
+    background: none;
+}
+
+/* ================================================================
+   TAMBAHAN - TEXT SHADOW UNTUK KETERBACAAN
+   ================================================================ */
+.hero-label,
+.hero-degree,
+.hero-date,
+.detail-item span,
+.dresscode-item p,
+.dresscode-note,
+.rsvp-text,
+.bank-name {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================================================
+   TAMBAHAN - BORDER GLOW UNTUK CARD
+   ================================================================ */
+.detail-item:hover,
+.dresscode-item:hover,
+.gift-card:hover {
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.15), 0 6px 24px var(--shadow);
+}
+
+/* ================================================================
+   TAMBAHAN - RESPONSIVE UNTUK TABLET
+   ================================================================ */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .container {
+        max-width: 600px;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 600px;
+    }
+    
+    .gallery-item img {
+        height: 180px;
+    }
+    
+    .countdown-grid {
+        max-width: 500px;
+    }
+    
+    .cd-item span {
+        font-size: 2.5rem;
+    }
+}
+
+/* ================================================================
+   TAMBAHAN - ANIMASI SCROLL INDICATOR
+   ================================================================ */
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--secondary);
+    font-size: 0.8rem;
+    animation: bounceDown 2s infinite;
+    opacity: 0.7;
+}
+
+.scroll-indicator i {
+    font-size: 1.2rem;
+}
+
+@keyframes bounceDown {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ================================================================
+   TAMBAHAN - GLOW EFFECT UNTUK JUDUL
+   ================================================================ */
+.hero-name,
+.section-title,
+.opening-name {
+    filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.15));
+}
+
+.hero-name:hover,
+.section-title:hover {
+    filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.25));
+    transition: filter 0.3s ease;
+}
+
+/* ================================================================
+   TAMBAHAN - UTILITY CLASSES
+   ================================================================ */
+.text-center {
+    text-align: center;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--secondary), var(--highlight));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.bg-card {
+    background: var(--card);
+}
+
+.border-glow {
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.1);
+}
+
+/* ================================================================
+   TAMBAHAN - ANIMASI MASUK UNTUK ELEMEN LAIN
+   ================================================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK MAP LINK
+   ================================================================ */
+.map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    transition: var(--transition);
+    margin-top: 0.5rem;
+}
+
+.map-link:hover {
+    background: var(--card);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    color: var(--highlight);
+}
+
+.map-link i {
+    font-size: 1rem;
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK COPY NOTIFICATION
+   ================================================================ */
+.copy-notification {
+    position: fixed;
+    bottom: 6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--card);
+    color: var(--text);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid var(--accent);
+    box-shadow: 0 4px 20px var(--shadow-strong);
+    z-index: 9999;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.copy-notification.show {
+    opacity: 1;
+}
+
+.copy-notification i {
+    color: var(--accent);
+    margin-right: 0.5rem;
+}
+
+/* ================================================================
+   TAMBAHAN - RESPONSIVE UNTUK LAYAR SANGAT BESAR
+   ================================================================ */
+@media (min-width: 1440px) {
+    .container {
+        max-width: 600px;
+    }
+    
+    .hero-name {
+        font-size: 2.8rem;
+    }
+    
+    .hero-photo {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .photo-wrapper {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 700px;
+    }
+    
+    .gallery-item img {
+        height: 200px;
+    }
+    
+    .countdown-grid {
+        max-width: 500px;
+    }
+    
+    .cd-item span {
+        font-size: 2.8rem;
+    }
+}
+
+/* ================================================================
+   TAMBAHAN - DARK MODE SUPPORT 
+   ================================================================ */
+/* Karena warna sudah dark semua, tidak perlu media query terpisah */
+/* Semua warna sudah diatur untuk tampilan gelap yang konsisten */
+
+/* ================================================================
+   TAMBAHAN - ANIMASI UNTUK CARD SAAT HOVER
+   ================================================================ */
+.detail-item,
+.dresscode-item,
+.gift-card,
+.gallery-item {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.detail-item:hover,
+.dresscode-item:hover,
+.gift-card:hover,
+.gallery-item:hover {
+    transform: translateY(-4px) scale(1.01);
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK LINK DI DALAM TEKS
+   ================================================================ */
+a {
+    color: var(--secondary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--highlight);
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK LIST
+   ================================================================ */
+ul, ol {
+    padding-left: 1.5rem;
+    color: var(--text);
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK TABLE (jika ada)
+   ================================================================ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    color: var(--text);
+}
+
+th, td {
+    padding: 0.8rem;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    text-align: left;
+}
+
+th {
+    background: var(--card);
+    color: var(--secondary);
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK FORM ELEMEN (jika ada)
+   ================================================================ */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    background: var(--card);
+    color: var(--text);
+    font-family: var(--font-body);
+    transition: var(--transition);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--secondary);
+    opacity: 0.5;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--secondary);
+    font-weight: 500;
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK BADGE / TAG
+   ================================================================ */
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--primary);
+    color: #fff;
+}
+
+.badge-accent {
+    background: var(--accent);
+}
+
+.badge-highlight {
+    background: var(--highlight);
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK DIVIDER
+   ================================================================ */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 2rem 0;
+    opacity: 0.3;
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK TOOLTIP
+   ================================================================ */
+[data-tooltip] {
+    position: relative;
+    cursor: help;
+}
+
+[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--accent);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    z-index: 100;
+    box-shadow: 0 4px 20px var(--shadow);
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK LOADING SPINNER
+   ================================================================ */
+.spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(139, 92, 246, 0.15);
+    border-top: 3px solid var(--accent);
+    border-radius: 50%;
+    animation: spinSpinner 1s linear infinite;
+}
+
+@keyframes spinSpinner {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK PROGRESS BAR
+   ================================================================ */
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(139, 92, 246, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar .progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--highlight));
+    border-radius: 10px;
+    transition: width 0.6s ease;
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK NOTIFICATION TOAST
+   ================================================================ */
+.toast {
+    position: fixed;
+    bottom: 6rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--card);
+    color: var(--text);
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    box-shadow: 0 4px 30px var(--shadow-strong);
+    z-index: 9999;
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    font-weight: 500;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast i {
+    margin-right: 0.5rem;
+    color: var(--accent);
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK ACCORDION (jika ada)
+   ================================================================ */
+.accordion {
+    background: var(--card);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+}
+
+.accordion-header {
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+.accordion-header:hover {
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.accordion-header i {
+    transition: transform 0.3s ease;
+}
+
+.accordion-header.active i {
+    transform: rotate(180deg);
+}
+
+.accordion-body {
+    padding: 0 1.2rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.accordion-body.open {
+    padding: 0 1.2rem 1rem;
+    max-height: 500px;
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK MODAL
+   ================================================================ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 11, 28, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 9998;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 2rem;
+    max-width: 500px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: fadeInScale 0.3s ease;
+    box-shadow: 0 8px 40px var(--shadow-strong);
+}
+
+.modal-close {
+    float: right;
+    background: none;
+    border: none;
+    color: var(--secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    color: var(--highlight);
+    transform: rotate(90deg);
+}
+
+/* ================================================================
+   TAMBAHAN - STYLING UNTUK TABS
+   ================================================================ */
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+    padding-bottom: 0.5rem;
+}
+
+.tab-btn {
+    padding: 0.5rem 1.2rem;
+    border: none;
+    background: none;
+    color: var(--secondary);
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: var(--transition);
+    font-family: var(--font-body);
+}
+
+.tab-btn:hover {
+    color: var(--text);
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.tab-btn.active {
+    color: var(--highlight);
+    background: rgba(232, 121, 249, 0.1);
+}
+
+.tab-content {
+    display: none;
+    animation: fadeInUp 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ================================================================
+   LIGHT MODE - JADI TERANG
+   ================================================================ */
+@media (prefers-color-scheme: light) {
     :root {
-        --bg: #1a0a3a;
-        --bg-alt: #25104a;
-        --text: #f5edff;
-        --text-light: #c9b8e8;
-        --shadow: rgba(155, 89, 232, 0.3);
-        --shadow-strong: rgba(155, 89, 232, 0.5);
+        --bg: #F5F0FF;
+        --card: #FFFFFF;
+        --primary: #7C3AED;
+        --accent: #8B5CF6;
+        --highlight: #D946EF;
+        --text: #1C1630;
+        --secondary: #6D28D9;
+        --shadow: rgba(124, 58, 237, 0.15);
+        --shadow-strong: rgba(124, 58, 237, 0.25);
     }
 
     body {
@@ -741,175 +2087,200 @@ footer p {
     }
 
     #hero {
-        background: linear-gradient(160deg, #1a0a3a 0%, #25104a 40%, #1a0a4a 100%);
+        background: linear-gradient(160deg, #F5F0FF 0%, #EDE4FF 40%, #F5F0FF 100%);
     }
+
     #hero::before {
-        color: rgba(155, 89, 232, 0.1);
+        color: rgba(124, 58, 237, 0.05);
     }
-    .hero-date {
-        color: var(--gold);
-    }
-    .hero-label {
-        color: var(--purple-light);
-    }
+
+    .hero-label,
     .hero-degree {
-        color: var(--purple-light);
+        color: var(--secondary);
+    }
+
+    .hero-date {
+        color: var(--primary);
     }
 
     .quote-section {
-        background: linear-gradient(135deg, #1a0a3a, #25104a);
-    }
-    .quote-mark {
-        color: var(--purple-mid);
-        opacity: 0.3;
-    }
-    .quote-author {
-        color: var(--text-light);
+        background: linear-gradient(135deg, #F5F0FF, #EDE4FF);
+        border-color: rgba(124, 58, 237, 0.1);
     }
 
-    #countdown {
-        background: linear-gradient(160deg, #25104a, #1a0a3a);
-    }
-    .cd-item {
-        background: rgba(26, 10, 58, 0.85);
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    #detail {
-        background: linear-gradient(160deg, #1a0a3a, #25104a);
-    }
-    .detail-item {
-        background: rgba(26, 10, 58, 0.7);
-        backdrop-filter: blur(4px);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    #dresscode {
-        background: linear-gradient(160deg, #25104a, #1a0a3a);
-    }
-    .dresscode-item {
-        background: rgba(26, 10, 58, 0.7);
-        backdrop-filter: blur(4px);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .dresscode-item h4 {
-        color: var(--purple-light);
-    }
-    .dresscode-note {
-        color: var(--text-light);
-    }
-
-    #gallery {
-        background: linear-gradient(160deg, #1a0a3a, #25104a);
-    }
-    .gallery-item {
-        border-color: rgba(255, 255, 255, 0.06);
-    }
-
-    #gift {
-        background: linear-gradient(160deg, #25104a, #1a0a3a);
-    }
-    .gift-card {
-        background: rgba(26, 10, 58, 0.8);
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .gift-card h4 {
-        color: var(--purple-light);
-    }
-    .bank-name {
-        color: var(--text-light);
-    }
-
-    #rsvp {
-        background: linear-gradient(160deg, #1a0a3a, #2a0a5a);
-    }
-
-    .btn-outline {
-        border-color: var(--purple-light);
-        color: var(--purple-light);
-        background: rgba(26, 10, 58, 0.5);
-    }
-    .btn-outline:hover {
-        background: var(--purple-mid);
-        color: #fff;
-    }
-
-    .btn-copy {
-        background: linear-gradient(135deg, var(--gold), var(--gold-light));
-        color: var(--purple-deep);
-    }
-
-    footer {
-        background: linear-gradient(135deg, #0a0a2a, #1a0a4a);
-        color: rgba(255, 255, 255, 0.5);
-    }
-    .footer-name {
-        background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    .quote-text {
+        background: linear-gradient(135deg, var(--primary), var(--highlight));
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
     }
+
+    .quote-author {
+        color: var(--secondary);
+    }
+
+    #countdown,
+    #detail,
+    #dresscode,
+    #gallery,
+    #gift,
+    #rsvp {
+        background: linear-gradient(160deg, #F5F0FF, #EDE4FF);
+        border-color: rgba(124, 58, 237, 0.1);
+    }
+
+    .cd-item {
+        background: var(--card);
+        border-color: rgba(124, 58, 237, 0.1);
+        box-shadow: 0 6px 24px var(--shadow);
+    }
+
+    .cd-item small {
+        color: var(--secondary);
+    }
+
+    .detail-item {
+        background: var(--card);
+        border-color: rgba(124, 58, 237, 0.1);
+    }
+
+    .detail-item span {
+        color: var(--text);
+    }
+
+    .dresscode-item {
+        background: var(--card);
+        border-color: rgba(124, 58, 237, 0.1);
+    }
+
+    .dresscode-item h4 {
+        color: var(--secondary);
+    }
+
+    .dresscode-item p {
+        color: var(--secondary);
+        opacity: 0.7;
+    }
+
+    .dresscode-note {
+        color: var(--secondary);
+    }
+
+    .gift-card {
+        background: var(--card);
+        border-color: rgba(124, 58, 237, 0.1);
+    }
+
+    .gift-card h4 {
+        color: var(--secondary);
+    }
+
+    .bank-name {
+        color: var(--secondary);
+        opacity: 0.7;
+    }
+
+    .rsvp-text {
+        color: var(--text);
+    }
+
+    footer {
+        background: var(--card);
+        border-color: rgba(124, 58, 237, 0.1);
+    }
+
+    footer p {
+        color: var(--secondary);
+        opacity: 0.7;
+    }
+
+    .footer-name {
+        background: linear-gradient(135deg, var(--primary), var(--highlight));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .footer-year {
+        color: var(--secondary);
+        opacity: 0.5;
+    }
+
+    .section-eyebrow {
+        color: var(--secondary);
+    }
+
+    .section-title {
+        background: linear-gradient(135deg, var(--primary), var(--highlight), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .btn-outline {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-outline:hover {
+        background: var(--primary);
+        color: #fff;
+    }
+
+    .gallery-item {
+        border-color: rgba(124, 58, 237, 0.1);
+        background: var(--card);
+    }
+
+    .gallery-item:hover {
+        border-color: var(--accent);
+    }
+
+    .ring-border {
+        background: conic-gradient(
+            from 0deg,
+            var(--accent),
+            var(--highlight),
+            var(--primary),
+            var(--secondary)
+        );
+    }
+
+    .hero-photo {
+        border-color: var(--card);
+    }
+
+    .photo-fallback {
+        border-color: var(--card);
+    }
+
+    .map-link {
+        border-color: rgba(124, 58, 237, 0.15);
+        color: var(--secondary);
+    }
+
+    .map-link:hover {
+        border-color: var(--accent);
+        color: var(--highlight);
+    }
+
+    .copy-notification {
+        background: var(--card);
+        border-color: var(--accent);
+        color: var(--text);
+    }
+
+    /* ===== SCROLLBAR LIGHT ===== */
+    ::-webkit-scrollbar-track {
+        background: #EDE4FF;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, var(--primary), var(--highlight));
+    }
 }
 
-/* --------------------------
-   SCROLLBAR
---------------------------- */
-::-webkit-scrollbar {
-    width: 6px;
-}
-::-webkit-scrollbar-track {
-    background: var(--bg-alt);
-}
-::-webkit-scrollbar-thumb {
-    background: linear-gradient(135deg, var(--purple-mid), var(--pink-glow));
-    border-radius: 10px;
-}
-
-/* --------------------------
-   ENTRANCE ANIMATIONS - FIXED (NO MASK!)
---------------------------- */
-@keyframes fadeInScale {
-    0% { opacity: 0; transform: scale(0.8); }
-    100% { opacity: 1; transform: scale(1); }
-}
-@keyframes slideInLeft {
-    0% { opacity: 0; transform: translateX(-40px); }
-    100% { opacity: 1; transform: translateX(0); }
-}
-@keyframes slideInRight {
-    0% { opacity: 0; transform: translateX(40px); }
-    100% { opacity: 1; transform: translateX(0); }
-}
-@keyframes bounceIn {
-    0% { opacity: 0; transform: scale(0.3); }
-    50% { opacity: 1; transform: scale(1.05); }
-    70% { transform: scale(0.92); }
-    100% { transform: scale(1); }
-}
-
-/* ===== ENTRANCE ANIMATIONS - NO OVERRIDE ===== */
-/* Hanya untuk animasi masuk, tidak mengubah style foto */
-.hero-photo {
-    animation: floatPhoto 4s ease-in-out infinite, fadeInScale 1s ease-out;
-}
-
-.hero-name { animation: slideInLeft 1s ease-out; }
-.hero-degree { animation: slideInRight 1s ease-out; }
-.hero-ornament { animation: spinGold 6s linear infinite, bounceIn 1.2s ease-out; }
-.hero-date { animation: fadeInScale 1.4s ease-out; }
-.hero-btns { animation: fadeInScale 1.6s ease-out; }
-
-.dresscode-item:nth-child(1) { animation: slideInLeft 0.8s ease-out; }
-.dresscode-item:nth-child(2) { animation: fadeInScale 0.8s ease-out; animation-delay: 0.2s; }
-.dresscode-item:nth-child(3) { animation: slideInRight 0.8s ease-out; animation-delay: 0.4s; }
-
-.gallery-item:nth-child(1) { animation: slideInLeft 0.6s ease-out; }
-.gallery-item:nth-child(2) { animation: fadeInScale 0.6s ease-out; animation-delay: 0.15s; }
-.gallery-item:nth-child(3) { animation: fadeInScale 0.6s ease-out; animation-delay: 0.3s; }
-.gallery-item:nth-child(4) { animation: slideInRight 0.6s ease-out; animation-delay: 0.45s; }
-
-.detail-item:nth-child(1) { animation: slideInLeft 0.7s ease-out; }
-.detail-item:nth-child(2) { animation: fadeInScale 0.7s ease-out; animation-delay: 0.2s; }
-.detail-item:nth-child(3) { animation: slideInRight 0.7s ease-out; animation-delay: 0.4s; }
+/* ================================================================
+   END OF CSS
+   ================================================================ */
