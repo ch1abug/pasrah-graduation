@@ -7,7 +7,7 @@ This project is my first portofolio project and my first experience working with
 ## 🌐Live Demo
 
 **Website:** [https://ch1abug.github.io/pasrah-graduation/]
-** Github Repository:** [https://github.com/ch1abug/pasrah-graduation]
+**Github Repository:** [https://github.com/ch1abug/pasrah-graduation]
 
 ## Preview
 
@@ -18,7 +18,8 @@ It was developed as my first portofolio project and gave me valuable experience 
 
 ## Photo
 
-![Tampilan Intro Web](pasrah-graduation/img/Intro-Invitaion.png)
+![Tampilan Intro Web](pasrah-graduation/img/Intro-Invitation.png)
+![Tampilan Web Graduation](pasrah-graduation/img/Invitation.png)
 
 ## Features
 
