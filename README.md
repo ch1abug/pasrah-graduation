@@ -18,7 +18,7 @@ It was developed as my first portofolio project and gave me valuable experience 
 
 ## Photo
 
-[Tampilan Intro Web](pasrah-graduation/img/Intro-Invitaion.png)
+![Tampilan Intro Web](pasrah-graduation/img/Intro-Invitaion.png)
 
 ## Features
 
